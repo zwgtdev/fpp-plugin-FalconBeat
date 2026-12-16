@@ -3,11 +3,11 @@
     "name": "FalconBeat",
     "author": "GraphicHealer",
     "description": "A self-hosted way to play your show's audio on visitors' devices, in sync with the lights using a FalconBeat server.",
-    "homeURL": "https://github.com/GraphicHealer/fpp-plugin-FalconBeat",
-    "iconURL": "https://raw.githubusercontent.com/GraphicHealer/fpp-plugin-FalconBeat/master/icon.png",
-    "srcURL": "https://github.com/GraphicHealer/fpp-plugin-FalconBeat.git",
+    "homeURL": "https://github.com/zwgtdev/fpp-plugin-FalconBeat/tree/Depl",
+    "iconURL": "https://raw.githubusercontent.com/zwgtdev/fpp-plugin-FalconBeat/Depl/icon.png",
+    "srcURL": "https://github.com/zwgtdev/fpp-plugin-FalconBeat.git",
     "bugURL": "https://github.com/GraphicHealer/fpp-plugin-FalconBeat/issues",
-    "documentation": "https://github.com/GraphicHealer/fpp-plugin-FalconBeat/blob/master/README.md",
+    "documentation": "https://github.com/zwgtdev/fpp-plugin-FalconBeat/blob/Depl/README.md",
     "allowUpdates": 1,
     "releaseNotesStyle": "gitHistory",
     "privacy": {
@@ -44,13 +44,13 @@
         {
             "minFPPVersion": "9.0",
             "maxFPPVersion": "9.99",
-            "branch": "master",
+            "branch": "Depl",
             "sha": ""
         },
         {
             "minFPPVersion": "10.0",
             "maxFPPVersion": "0",
-            "branch": "master",
+            "branch": "Depl",
             "sha": ""
         }
     ]
