@@ -120,7 +120,7 @@ writes — never a query string (proxy access logs would capture it).
   `publicUrl` is path-only (`/media/<name>`): the listener resolves it
   against the page origin, so devices always fetch through the ingress
   they arrived on and no public-base setting exists.
-- Rolling lookahead, not bulk pre-push: the room only ever holds
+- Rolling lookahead: listeners preload a room window of
   {current, next}. Playlist `start` stores the ordered queue (callback
   payload sections if present, else `GET /api/playlist/<name>` using the
   callback's `name`, then `current_playlist` in `/api/fppd/status`).
@@ -129,12 +129,16 @@ writes — never a query string (proxy access logs would capture it).
   advances the cursor and pushes `queue[idx+1]` in the background so
   devices download during the current track. Every PLAY also evicts registered sources outside
   {current, next} — played tracks, parked (paused) sources, AND tracks
-  skipped mid-list all leave the room + get DELETE'd from ingest.
+  skipped mid-list leave the room. Ingest deletes ordinary uploads.
+  With `retainPlaylistAudio` enabled, the startup worker also uploads
+  the rest of the playlist to ingest without registering those files.
+  Retained audio stays on disk when its room binding is removed.
   Eviction pops `_pushed`/`_registered` atomically under `_reg_lock`
   AFTER the DELETE frame sends — an evicted source must never again be
   eligible for `_connect()`'s re-register recovery. Recovery restores
   {current, next} and leaves pending uploads available for registration.
-  Stop cleanup also removes uploaded files that never registered.
+  Stop cleanup also clears bindings for uploads that never registered
+  and deletes their files if they are ordinary uploads.
   A failed ingest file-DELETE goes to `_pending_file_dels` and retries
   on the next eviction.
   `query_next` fires when the current entry finishes (its `Item` is the
